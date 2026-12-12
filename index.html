@@ -458,6 +458,33 @@
       .about-grid { grid-template-columns:1fr; gap:2rem; }
       section { padding:3.5rem 4vw; }
     }
+
+    /* ── NEWS (one-line feed, grouped by year) ── */
+    .news-year { margin-bottom:1.6rem; }
+    .news-year h3 { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--orange); }
+    .news-list { list-style:none; margin-top:0.6rem; border-top:1px solid var(--sand); }
+    .news-line {
+      display:grid; grid-template-columns:64px 1fr; gap:1rem;
+      padding:0.75rem 0; border-bottom:1px solid var(--rule); align-items:baseline;
+    }
+    .news-mon { font-size:0.78rem; font-weight:600; color:var(--ink-light); text-transform:uppercase; letter-spacing:0.06em; }
+    .news-body { font-size:0.95rem; color:var(--ink); }
+    .news-body .news-badge { margin:0 0.6rem 0 0; vertical-align:baseline; }
+    .news-link { color:var(--teal); font-weight:600; font-size:0.85rem; text-decoration:none; white-space:nowrap; }
+    .news-link:hover { color:var(--orange); text-decoration:underline; }
+    details.news-year summary { cursor:pointer; list-style:none; display:flex; align-items:baseline; gap:1rem; }
+    details.news-year summary::-webkit-details-marker { display:none; }
+    details.news-year summary::after { content:'+'; margin-left:auto; color:var(--teal); font-weight:700; font-size:1.3rem; }
+    details.news-year[open] summary::after { content:'-'; }
+    .news-count { font-size:0.78rem; color:var(--ink-light); }
+
+    /* ── TEAM (photo cards + compact alumni list) ── */
+    .team-grid { grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
+    .person-avatar { width:132px; height:132px; position:relative; margin:0 auto 1rem; }
+    .person-avatar img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .person-initials { font-family:'Playfair Display',serif; font-size:2rem; color:var(--ink-mid); }
+    .alumni-item { flex-wrap:wrap; gap:0.2rem 1rem; }
+    .alumni-item .arole { flex:1; min-width:160px; }
   </style>
 </head>
 <body>
@@ -491,6 +518,12 @@
 // ─────────────────────────────────────────────
 
 const YAML_CONTENT = `
+# ============================================================
+#  YOUR WEBSITE CONTENT - edit this file to update your site
+#  No coding needed. Just change the text and save.
+#  Use plain hyphens (-), not long dashes.
+# ============================================================
+
 site:
   name: "Alberto Corral-Lopez"
   title: "Researcher in Evolutionary Biology"
@@ -502,167 +535,266 @@ site:
   bluesky: "@corrallopeza.bsky.social"
   tagline: "Understanding the neural and molecular bases of mating decisions and social behavior"
 
-stats:
-  - number: "21"
-    label: "Publications"
-  - number: "13"
-    label: "H-index"
-  - number: "746"
-    label: "Citations"
-  - number: "7+"
-    label: "Research Grants"
 
 about: >
   I am a researcher at the Department of Ecology and Genetics at Uppsala University,
-  working on the mechanisms underlying mating diversity and the neural basis of social
+  working on the mechanisms underlying mating diversity and social
   behavior. My research integrates behavioral quantification, neuroanatomy, genomics,
   and transcriptomics to understand how and why mating systems and social behaviors
-  evolve. I use fish - particularly guppies and water striders - as model systems,
-  combining experimental evolution, deep-learning behavioral tracking, and comparative
-  transcriptomics. I was recently awarded a Starting Grant from the Swedish Research
-  Council to investigate the genetic architecture of dynamic mating decisions in water
-  striders. I completed my PhD at Stockholm University and held postdoctoral positions
-  at University College London and the University of British Columbia.
+  evolve.
+  I completed my PhD in Ethology at Stockholm University working in Niclas Kolm's lab, and held postdoctoral positions
+  at University College London and the University of British Columbia working in Judith Mank's lab.
 
 research:
-  - title: "Genetic architecture of dynamic mating decisions"
+  - title: "The molecular evolution of mating tactics in water striders"
     emoji: "🪲"
     color: "teal"
-    photo: ""   # e.g. "img/waterstrider.jpg" - leave empty to show emoji instead
-    link: ""    # optional URL to a project page or key paper
+    photo: "striderphylo.png"     # e.g. "img/waterstrider.jpg" - upload photo to GitHub, put filename here
+    link: "https://www.vr.se/english/swecris.html#/project/2025-05332_VR"      # optional URL to a project page or key paper
     description: >
       Funded by a Swedish Research Council Starting Grant, this project investigates
-      how mating tactics evolve across social environments in water striders. We integrate
-      behavioral experiments, causal tests of gene expression-behavior relationships,
-      and comparative transcriptomics across sexes and species.
-    tags: ["Water striders", "Genomics", "Mating tactics", "VR Council Grant"]
-  - title: "Neural basis of collective behavior"
+      the genetic regulation of mating behaviors in water striders. We integrate
+      behavioral experiments, computer vision methods, causal tests of gene expression-behavior relationships,
+      and comparative transcriptomics across multiple water strider species.
+    tags: ["Water striders", "Genomics", "Mating tactics"]
+
+  - title: "Brain size, cognition & sexual selection"
+    emoji: "🧠"
+    color: "yellow"
+    photo: "thesis.png"
+    link: "https://www.science.org/doi/full/10.1126/sciadv.1601990"
+    description: >
+      A long-standing research direction showing that enhanced cognitive ability associated with larger brains alters
+      mating decisions. This research  been funded by the Birgitta Sintring Foundation and the Royal Swedish Academy of Sciences
+      to explain how environmental variation modulates the neural and molecular mechanisms regulating mating decisions.
+    tags: ["Brain size", "Guppies", "Sexual selection"]
+
+  - title: "Neural and molecular basis of social behavior"
     emoji: "🐟"
     color: "orange"
-    photo: ""
-    link: ""
+    photo: "collective.png"
+    link: "https://www.nature.com/articles/s41559-023-02249-9"
     description: >
-      Using guppies selectively bred for schooling behavior, we identified how evolution
-      of coordinated motion is linked to changes in brain anatomy and gene regulatory
-      architecture - particularly in genes involved in neuronal migration and synaptic
-      processes within the social decision-making network.
-    tags: ["Schooling", "Neuroanatomy", "Transcriptomics", "Nat Comm / Nat Eco Evo"]
-  - title: "Predation-driven evolution of social cognition"
-    emoji: "🧠"
-    color: "green"
-    photo: ""
-    link: ""
-    description: >
-      Funded by the Birgitta Sintring Foundation, we examine how strong selective
-      pressure from predation shapes molecular changes underlying social cognition,
-      using guppies bred for survival and the cooperatively breeding cichlid
-      Neolamprologus pulcher to dissect social hierarchy mechanisms.
-    tags: ["Predation", "Social cognition", "Cichlids", "Gene regulation"]
-  - title: "Brain size, cognition & sexual selection"
-    emoji: "💡"
-    color: "yellow"
-    photo: ""
-    link: ""
-    description: >
-      A long-standing research direction using experimentally evolved guppy lines
-      to show that enhanced cognitive ability associated with larger brains alters
-      mating decisions - providing mechanistic evidence that cognitive evolution
-      can shape sexual selection dynamics.
-    tags: ["Brain size", "Guppies", "Sexual selection", "Science Advances"]
+      Funded by the Birgitta Sintring, Lars Hierta Memorial and Nilsson-Ehle Foundations, we use
+      well-established fish model systems and integrate automated high-throughput behavioral tracking,
+      targeted brain-region sampling, transcriptomics, and experimental evolution approaches for
+      investigating how social structure and ecological pressures influence neural and genomic regulation of behavior.
+    tags: ["Schooling", "Neuroanatomy", "Transcriptomics"]
+
   - title: "Computer vision across evolutionary systems"
     emoji: "👁️"
     color: "teal"
-    photo: ""
-    link: ""
+    photo: "computools.png"
+    link: "https://onlinelibrary.wiley.com/doi/full/10.1002/ece3.71945"
     description: >
-      Applied computational phenotyping to diverse systems: quantifying flight pattern
-      mimicry in Neotropical glasswing butterflies, risk-taking behavior in amphibians,
-      and deep-learning-based tracking of fish behavior for high-resolution behavioral
-      quantification.
-    tags: ["Computer vision", "Deep learning", "Mimicry", "Amphibians"]
-
-news:
-  - date: "2025"
-    title: "Swedish Research Council Starting Grant awarded"
-    text: "Awarded 4,800,000 SEK to investigate the molecular evolution of mating tactics in water striders."
-    type: "grant"
-  - date: "2025"
-    title: "Birgitta Sintring Foundation grant"
-    text: "Awarded 398,000 SEK for The molecular basis of predation-driven social behavior."
-    type: "grant"
-  - date: "2024"
-    title: "Invited keynote at 3rd Joint Congress on Evolution"
-    text: "Keynote speaker at the Symposium on Genomics of Mate Choice, Montpellier."
-    type: "talk"
-  - date: "2024"
-    title: "New paper in Nature Ecology and Evolution"
-    text: "Published findings on functional convergence of genomic and transcriptomic architecture underlying sociability in guppies."
-    type: "paper"
-  - date: "2023"
-    title: "New paper in Nature Communications"
-    text: "Evolution of schooling drives changes in neuroanatomy and motion characteristics across predation contexts."
-    type: "paper"
+      Funded by an AI4TekNat seed grant and the Swedish Research Council Starting Grant, we are
+      building an AI-based pipeline for automated analysis of social and mating behavior in
+      water striders. Running on newly acquired
+      imaging and tracking setups at the lab, the approach is designed to be versatile and
+      readily applied to other insects, amphibians and small animals, as in our earlier work
+      on mimicry and risk-taking behavior.
+    tags: ["Computer vision", "Tracking", "Amphibians"]
 
 publications:
-  - year: "2025"
-    title: "Deep learning reveals the role of copy number variation in the genetic architecture of a highly polymorphic sexual trait"
-    authors: "van der Bijl W., Shu J., Goberdhan V., ..., Corral-Lopez A, Mank J.E."
-    journal: "Nature Ecology and Evolution"
-    doi: "10.1038/s41559-025-02655-9"
+  # To link a paper, add:  doi: "10.xxxx/xxxxx"   (just the DOI number, not the full URL)
+  # Or if no DOI:          url: "https://..."
+  # Leave both blank for papers not yet online - site will show "Link coming soon"
+
+  - year: "2026"
+    title: "Elevated isoform richness in males largely reflects transcriptional noise rather than proteomic complexity"
+    authors: "Sherin L.M., Johnson B.D., Corral-Lopez A., van der Bijl W., & Mank J.E."
+    journal: "bioRxiv (preprint)"
+    doi: "10.64898/2026.08.10.744030"
+
   - year: "2025"
     title: "Social interaction with females modulates context-dependent male guppy mating tactics for female receptivity"
     authors: "Goberdhan V., van der Bijl W., Darolti I., Mank J.E., & Corral-Lopez A."
     journal: "Ecology and Evolution"
     doi: "10.1002/ece3.72582"
+
+  - year: "2025"
+    title: "Deep learning reveals the role of copy number variation in the genetic architecture of a highly polymorphic sexual trait"
+    authors: "van der Bijl W., Shu J., Goberdhan V., ..., Corral-Lopez A, Mank J.E."
+    journal: "Nature Ecology and Evolution"
+    doi: "10.1038/s41559-025-02781-w"
+
   - year: "2025"
     title: "Metamorphosis reverses the behavioural phenotype in moor frogs across a latitudinal gradient"
     authors: "Cortazar-Chinarro M.*, Corral-Lopez A.*, Luquet E., ... & Laurila A."
     journal: "Ecology and Evolution"
-    doi: ""
+    doi: "10.1002/ece3.71945"
+
   - year: "2025"
     title: "Collective decision-making under predator threat is faster in guppy shoals selected for larger telencephalon size"
     authors: "Boussard A., Ahlkvist M., Corral-Lopez A., Fong S., Fitzpatrick J., & Kolm N."
     journal: "Animal Cognition"
-    doi: ""
+    doi: "10.1007/s10071-025-02003-7"
+
   - year: "2024"
     title: "Functional convergence of genomic and transcriptomic architecture underlies sociability in a livebearing fish"
     authors: "Corral-Lopez A., Bloch N.I., van der Bijl W., ... Kolm N. & Mank J.E."
     journal: "Nature Ecology and Evolution"
-    doi: "10.1038/s41559-023-02278-0"
+    doi: "10.1038/s41559-023-02249-9"
+
   - year: "2023"
     title: "Evolution of schooling drives changes in neuroanatomy and motion characteristics across predation contexts in guppies"
     authors: "Corral-Lopez A., Kotrschal A., Szorkovszky A., ... Mank J.E. & Kolm N."
     journal: "Nature Communications"
-    doi: "10.1038/s41467-023-41765-9"
+    doi: "10.1038/s41467-023-41635-6"
+
   - year: "2021"
     title: "Field evidence for colour mimicry overshadowing morphological mimicry"
     authors: "Corral-Lopez A., Varg J.E., Cano-Cobos Y.P., Losada R., Realpe E., & Outomuro D."
     journal: "Journal of Animal Ecology"
-    doi: "10.1111/1365-2656.13397"
+    doi: "10.1111/1365-2656.13404"
+
   - year: "2020"
     title: "Brain size affects responsiveness in mating behavior to variation in predation pressure and sex-ratio"
     authors: "Corral-Lopez A., Romensky M., Kotrschal A., Buechel S.D. & Kolm N."
     journal: "Journal of Evolutionary Biology"
-    doi: "10.1111/jeb.13567"
+    doi: "10.1111/jeb.13556"
+
   - year: "2018"
     title: "Early neurogenomic response associated with variation in guppy female mate preference"
     authors: "Bloch N., Corral-Lopez A., Buechel S.D., Kotrschal A., Kolm N. & Mank J.E."
     journal: "Nature Ecology and Evolution"
     doi: "10.1038/s41559-018-0682-4"
+
   - year: "2017"
     title: "Female brain size affects the assessment of male attractiveness during mate choice"
     authors: "Corral-Lopez A., Bloch N., Kotrschal A., van der Bijl W., Buechel S., Mank J. & Kolm N."
     journal: "Science Advances"
     doi: "10.1126/sciadv.1601990"
 
+news:
+  # ------------------------------------------------------------
+  # HOW TO ADD NEWS (takes one minute):
+  # Copy a line below, paste it at the TOP of the list, edit it.
+  #   date:  "Mon YYYY"   (e.g. "Jan 2027")
+  #   text:  one sentence
+  #   type:  grant / paper / talk / award / position / other
+  #   link:  optional URL      link_label: optional text for the link
+  # Entries are grouped by year automatically. The newest year is open,
+  # older years fold away under their year heading.
+  # ------------------------------------------------------------
+
+  - date: "Dec 2026"
+    text: "Maddie Tindall joins the lab as a PhD student."
+    type: "position"
+
+  - date: "Dec 2026"
+    text: "Minjad Asin joins the lab as an MSc student."
+    type: "position"
+
+  - date: "Nov 2026"
+    text: "Alex Johansson and Jinglian Chen join the lab as MSc students."
+    type: "position"
+
+  - date: "Oct 2026"
+    text: "The Swedish Research Council Starting Grant project on the molecular evolution of mating tactics in water striders begins."
+    type: "grant"
+    link: "https://www.vr.se/english/swecris.html#/project/2025-05332_VR"
+    link_label: "Project"
+
+  - date: "Sep 2026"
+    text: "Alberto Corral starts as Equal Opportunities Officer at the Department of Ecology and Genetics."
+    type: "position"
+
+  - date: "Aug 2026"
+    text: "New preprint: Elevated isoform richness in males largely reflects transcriptional noise rather than proteomic complexity."
+    type: "paper"
+    link: "https://www.biorxiv.org/content/10.64898/2026.08.10.744030v1.full"
+    link_label: "Read the preprint"
+
+  - date: "Jun 2026"
+    text: "Melvin Jose defends his MSc thesis. Congratulations!"
+    type: "other"
+    link: "https://urn.kb.se/resolve?urn=urn%3Anbn%3Ase%3Auu%3Adiva-590531"
+    link_label: "Read the thesis"
+
+  - date: "Jun 2026"
+    text: "Awarded an AI4TekNat seed grant to build an AI-based pipeline for analysing social and mating behaviour in water striders."
+    type: "grant"
+
+  - date: "May 2026"
+    text: "Flash talk on the lab's research at RAICEX."
+    type: "talk"
+
+  - date: "2025"
+    text: "Swedish Research Council Starting Grant awarded (4.8 mSEK) to investigate the molecular evolution of mating tactics in water striders."
+    type: "grant"
+
+  - date: "2025"
+    text: "Melvin Jose successfully completes his research training project on gene regulation of male coloration in artificially selected guppies."
+    type: "other"
+
+  - date: "2025"
+    text: "Melvin Jose joins the lab as a master student for a one-year research training and MSc thesis."
+    type: "position"
+
+  - date: "2025"
+    text: "Birgitta Sintring Foundation extends its grant for 'The molecular basis of predation-driven social behavior'."
+    type: "grant"
+
+  - date: "2024"
+    text: "Invited keynote at the 3rd Joint Congress on Evolution (ESEB and SSE), Genomics of Mate Choice Symposium, Montreal."
+    type: "talk"
+
+  - date: "2024"
+    text: "New paper in Nature Ecology & Evolution on the functional convergence of genomic and transcriptomic architecture underlying sociability in guppies."
+    type: "paper"
+
 team:
-  - name: "Melvin Jose"
+  # ------------------------------------------------------------
+  # status: current  -> photo card in the Team section
+  # status: alumni   -> one-line entry under Alumni (no photo needed)
+  # To move someone to alumni: change status to alumni, add  ended: "YYYY"
+  # Optional for alumni:  next: "where they are now"   link: "thesis URL"
+  # photo: filename of a square-ish picture uploaded to the repo (e.g. "maddie-tindall.jpg")
+  # bio: optional one line; leave "" to show only name and role
+  # ------------------------------------------------------------
+
+  - name: "Maddie Tindall"
+    role: "PhD Student"
+    affiliation: "Uppsala University"
+    since: "2026"
+    status: current
+    photo: "maddie-tindall.jpg"
+    bio: "PhD project on the molecular mechanisms underlying behavior, within the Starting Grant project on water striders."
+
+  - name: "Jinglian Chen"
     role: "MSc Student"
     affiliation: "Uppsala University"
-    since: "2025"
+    since: "2026"
     status: current
+    photo: "jinglian-chen.jpg"
+    bio: "Transcriptomic analysis of guppy brains: how female receptivity and male social experience shape gene expression."
+
+  - name: "Alex Johansson"
+    role: "MSc Student"
+    affiliation: "Uppsala University"
+    since: "2026"
+    status: current
+    photo: "alex-johansson.jpg"
+    bio: ""
+
+  - name: "Minjad Asin"
+    role: "MSc Student"
+    affiliation: "Uppsala University"
+    since: "2026"
+    status: current
+    photo: "minjad-asin.jpg"
+    bio: ""
+
+  - name: "Melvin Jose"
+    role: "Bioinformatics MSc Student"
+    affiliation: "Uppsala University"
+    since: "2025"
+    ended: "2026"
+    status: alumni
     photo: ""
-    bio: "Working on [project description - edit this in content.yaml]."
+    bio: "Transcriptomic analyses of guppy mate preference for orange coloration."
+    link: "https://urn.kb.se/resolve?urn=urn%3Anbn%3Ase%3Auu%3Adiva-590531"
 
   - name: "Bruno Camargo dos Santos"
     role: "Visiting PhD Student"
@@ -673,25 +805,49 @@ team:
     photo: ""
     bio: "Main supervisor: Prof. Barbara Taborsky. International research visit at Uppsala University."
 
-  - name: "Alumni Student Two"
-    role: "MSc Student"
+  - name: "Ida Wettergren"
+    role: "Bioinformatics MSc Student"
     affiliation: "Uppsala University"
     since: "2024"
-    ended: "2025"
+    ended: "2024"
     status: alumni
     photo: ""
-    emoji: "🤖"
-    bio: "MSc project on deep learning approaches for automated behavioural quantification."
+    bio: "MSc project on deep learning approaches for automated behavioural quantification of guppy sexual behaviors."
 
-  - name: "Alumni Student Three"
-    role: "MSc Student"
+  - name: "Anulika Onyinye Inyang"
+    role: "Immunology and Microbiology MSc Student"
     affiliation: "Uppsala University"
     since: "2024"
     ended: "2025"
     status: alumni
     photo: ""
-    emoji: "🧬"
-    bio: "MSc project on PCR-based genotyping of candidate genes underlying mating behaviour."
+    bio: "MSc project on association between coloration and immunogenetics in the guppy."
+
+join:
+  intro: >
+    We are always looking for curious, motivated people to join us. Our lab offers a
+    collaborative and supportive environment at the intersection of behavioural ecology,
+    neuroscience, and genomics. We welcome applications at all levels.
+  cards:
+    - icon: "🎓"
+      title: "Bachelor & Master Students"
+      text: >
+        We offer research projects of different length in animal behaviour, evolutionary biology and genomics.
+        Projects can be tailored to your interests within our research themes.
+        Contact us with your CV and a short description of your interests.
+    - icon: "🔬"
+      title: "PhD Students"
+      text: >
+        PhD positions are advertised on the Uppsala University jobs portal when funding
+        is available.
+    - icon: "🧪"
+      title: "Postdocs"
+      text: >
+        We welcome applications from postdoctoral researchers interested in pursuing
+        independent or collaborative projects. We are happy to support applications
+        for Swedish and International fellowships and stipend programs. We can offer
+        valuable support to understand the funding landscape and opportunities available,
+        but we strongly encourage you to get in touch early to discuss project ideas.
 `;
 
 // ─────────────────────────────────────────────
@@ -728,15 +884,26 @@ function render(data) {
       </div>
     </div>`).join('');
 
-  const newsHTML = (data.news||[]).map(n => `
-    <div class="news-item fade">
-      <div class="news-date">${n.date}</div>
-      <div>
-        <span class="news-badge ${badgeClass(n.type)}">${n.type}</span>
-        <div class="news-title">${n.title}</div>
-        <div class="news-text">${n.text}</div>
-      </div>
-    </div>`).join('');
+  const newsLine = n => {
+    const txt = n.text || n.title || '';
+    const mon = String(n.date || '').replace(/\s*\d{4}\s*$/, '').trim();
+    const link = n.link ? ` <a href="${n.link}" target="_blank" class="news-link">${n.link_label || 'Link'} →</a>` : '';
+    return `<li class="news-line"><span class="news-mon">${mon}</span><span class="news-body"><span class="news-badge ${badgeClass(n.type)}">${n.type || 'other'}</span>${txt}${link}</span></li>`;
+  };
+  const newsYears = [];
+  const newsByYear = {};
+  (data.news || []).forEach(n => {
+    const y = (String(n.date).match(/\d{4}/) || ['Earlier'])[0];
+    if (!newsByYear[y]) { newsByYear[y] = []; newsYears.push(y); }
+    newsByYear[y].push(n);
+  });
+  const newsHTML = newsYears.map((y, i) => {
+    const list = `<ul class="news-list">${newsByYear[y].map(newsLine).join('')}</ul>`;
+    const k = newsByYear[y].length;
+    return i === 0
+      ? `<div class="news-year fade"><h3>${y}</h3>${list}</div>`
+      : `<details class="news-year fade"><summary><h3>${y}</h3><span class="news-count">${k} update${k > 1 ? 's' : ''}</span></summary>${list}</details>`;
+  }).join('');
 
   const pubsHTML = (data.publications||[]).map(p => {
     const linkHref = p.url || (p.doi ? `https://doi.org/${p.doi}` : '');
@@ -756,33 +923,40 @@ function render(data) {
   const currentTeam = (data.team||[]).filter(m=>m.status==='current');
   const alumni      = (data.team||[]).filter(m=>m.status==='alumni');
 
+  const initials = name => String(name).split(/\s+/).map(w=>w[0]).slice(0,2).join('');
+
   const teamHTML = currentTeam.map(m => `
     <div class="person-card fade">
       <div class="person-avatar">
-        ${m.photo ? `<img src="${m.photo}" alt="${m.name}"/>` : '🧬'}
+        <span class="person-initials">${initials(m.name)}</span>
+        ${m.photo ? `<img src="${m.photo}" alt="${m.name}" loading="lazy" onerror="this.style.display='none'"/>` : ''}
       </div>
       <div class="person-name">${m.name}</div>
       <div class="person-role">${m.role}</div>
       <div class="person-since">${m.affiliation} · Since ${m.since}</div>
-      <div class="person-bio">${m.bio}</div>
+      ${m.bio ? `<div class="person-bio">${m.bio}</div>` : ''}
     </div>`).join('');
 
   const alumniHTML = alumni.length ? `
     <div class="alumni-section">
       <div class="alumni-title">Alumni</div>
-      <div class="team-grid">
-        ${alumni.map(m=>`
-          <div class="person-card fade">
-            <div class="person-avatar">
-              ${m.photo ? `<img src="${m.photo}" alt="${m.name}"/>` : (m.emoji || '🎓')}
-            </div>
-            <div class="person-name">${m.name}</div>
-            <div class="person-role">${m.role}</div>
-            <div class="person-since">${m.affiliation} · ${m.since}${m.ended ? '–'+m.ended : ''}</div>
-            <div class="person-bio">${m.bio}</div>
+      <div class="alumni-list">
+        ${alumni.map(m => `
+          <div class="alumni-item fade">
+            <span class="aname">${m.name}</span>
+            <span class="arole">${m.role}${m.next ? ' · now ' + m.next : ''}</span>
+            <span class="ayears">${m.since}${m.ended && m.ended !== m.since ? '–' + m.ended : ''}${m.link ? ` · <a href="${m.link}" target="_blank" class="pub-link">Thesis →</a>` : ''}</span>
           </div>`).join('')}
       </div>
     </div>` : '';
+
+  const join = data.join || { intro: '', cards: [] };
+  const joinCardsHTML = (join.cards || []).map(c => `
+    <div class="join-card fade">
+      <div class="join-card-icon">${c.icon}</div>
+      <h3>${c.title}</h3>
+      <p>${c.text}</p>
+    </div>`).join('');
 
   const contactLinks = [
     { icon:'✉️', label:'Email', value: s.email, href:`mailto:${s.email}` },
@@ -894,35 +1068,8 @@ function render(data) {
           <div class="sec-eyebrow">Opportunities</div>
           <h2 class="sec-title">Join the <em>lab</em></h2>
         </div>
-        <p class="join-intro">
-          We are always looking for curious, motivated people to join us. Our lab offers a
-          collaborative and supportive environment at the intersection of behavioural ecology,
-          neuroscience, and genomics. We welcome applications at all levels.
-        </p>
-        <div class="join-grid">
-          <div class="join-card fade">
-            <div class="join-card-icon">🎓</div>
-            <h3>Bachelor & Master Students</h3>
-            <p>We offer research projects of different length in animal behaviour, evolutionary biology and genomics.
-               Projects can be tailored to your interests within our research themes.
-               Contact us with your CV and a short description of your interests.</p>
-          </div>
-          <div class="join-card fade">
-            <div class="join-card-icon">🔬</div>
-            <h3>PhD Students</h3>
-            <p>PhD positions are advertised when funding is available. Next opening will be advertised soon
-            with prospective start date in Autumn 2026.</p>
-          </div>
-          <div class="join-card fade">
-            <div class="join-card-icon">🧪</div>
-            <h3>Postdocs</h3>
-            <p>We welcome applications from postdoctoral researchers interested in pursuing
-               independent or collaborative projects. We are happy to support applications
-               for Swedish and International fellowships and stipend programs. We can offer 
-               valuable support to understand the funding landscape and opportunities available, 
-               but we strongly encourage you to get in touch early to discuss project ideas.</p>
-          </div>
-        </div>
+        <p class="join-intro">${join.intro}</p>
+        <div class="join-grid">${joinCardsHTML}</div>
         <a href="mailto:${s.email}" class="join-cta fade">Get in touch →</a>
       </div>
     </section>

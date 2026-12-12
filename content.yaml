@@ -1,6 +1,7 @@
 # ============================================================
-#  YOUR WEBSITE CONTENT — edit this file to update your site
+#  YOUR WEBSITE CONTENT - edit this file to update your site
 #  No coding needed. Just change the text and save.
+#  Use plain hyphens (-), not long dashes.
 # ============================================================
 
 site:
@@ -11,7 +12,7 @@ site:
   email: "alberto.corral@ebc.uu.se"
   orcid: "0000-0001-7784-0209"
   google_scholar: "https://scholar.google.com/citations?user=N4I9Dz8AAAAJ&hl=en"
-  bluesky: "@corrallopeza.bsky.social"  
+  bluesky: "@corrallopeza.bsky.social"
   tagline: "Understanding the neural and molecular bases of mating decisions and social behavior"
 
 
@@ -20,7 +21,7 @@ about: >
   working on the mechanisms underlying mating diversity and social
   behavior. My research integrates behavioral quantification, neuroanatomy, genomics,
   and transcriptomics to understand how and why mating systems and social behaviors
-  evolve. 
+  evolve.
   I completed my PhD in Ethology at Stockholm University working in Niclas Kolm's lab, and held postdoctoral positions
   at University College London and the University of British Columbia working in Judith Mank's lab.
 
@@ -28,12 +29,12 @@ research:
   - title: "The molecular evolution of mating tactics in water striders"
     emoji: "🪲"
     color: "teal"
-    photo: "striderphylo.png"     # e.g. "img/waterstrider.jpg" — upload photo to GitHub, put filename here
+    photo: "striderphylo.png"     # e.g. "img/waterstrider.jpg" - upload photo to GitHub, put filename here
     link: "https://www.vr.se/english/swecris.html#/project/2025-05332_VR"      # optional URL to a project page or key paper
     description: >
       Funded by a Swedish Research Council Starting Grant, this project investigates
       the genetic regulation of mating behaviors in water striders. We integrate
-      behavioral experiments, computer vision methods, causal tests of gene expression–behavior relationships,
+      behavioral experiments, computer vision methods, causal tests of gene expression-behavior relationships,
       and comparative transcriptomics across multiple water strider species.
     tags: ["Water striders", "Genomics", "Mating tactics"]
 
@@ -54,9 +55,9 @@ research:
     photo: "collective.png"
     link: "https://www.nature.com/articles/s41559-023-02249-9"
     description: >
-      Funded by the Birgitta Sintring, Lars Hierta Memorial and Nilsson-Ehle Foundations, we use 
-      well-established fish model systems and integrate automated high-throughput behavioral tracking, 
-      targeted brain-region sampling, transcriptomics, and experimental evolution approaches for 
+      Funded by the Birgitta Sintring, Lars Hierta Memorial and Nilsson-Ehle Foundations, we use
+      well-established fish model systems and integrate automated high-throughput behavioral tracking,
+      targeted brain-region sampling, transcriptomics, and experimental evolution approaches for
       investigating how social structure and ecological pressures influence neural and genomic regulation of behavior.
     tags: ["Schooling", "Neuroanatomy", "Transcriptomics"]
 
@@ -66,22 +67,31 @@ research:
     photo: "computools.png"
     link: "https://onlinelibrary.wiley.com/doi/full/10.1002/ece3.71945"
     description: >
-      Applied computational phenotyping to diverse systems: quantifying flight pattern
-      mimicry in insects, risk-taking behavior in amphibians, and tracking of fish behavior 
-      for high-resolution behavioral quantification.
+      Funded by an AI4TekNat seed grant and the Swedish Research Council Starting Grant, we are
+      building an AI-based pipeline for automated analysis of social and mating behavior in
+      water striders. Running on newly acquired
+      imaging and tracking setups at the lab, the approach is designed to be versatile and
+      readily applied to other insects, amphibians and small animals, as in our earlier work
+      on mimicry and risk-taking behavior.
     tags: ["Computer vision", "Tracking", "Amphibians"]
 
 publications:
   # To link a paper, add:  doi: "10.xxxx/xxxxx"   (just the DOI number, not the full URL)
   # Or if no DOI:          url: "https://..."
-  # Leave both blank for papers not yet online — site will show "Link coming soon"
+  # Leave both blank for papers not yet online - site will show "Link coming soon"
+
+  - year: "2026"
+    title: "Elevated isoform richness in males largely reflects transcriptional noise rather than proteomic complexity"
+    authors: "Sherin L.M., Johnson B.D., Corral-Lopez A., van der Bijl W., & Mank J.E."
+    journal: "bioRxiv (preprint)"
+    doi: "10.64898/2026.08.10.744030"
 
   - year: "2025"
     title: "Social interaction with females modulates context-dependent male guppy mating tactics for female receptivity"
     authors: "Goberdhan V., van der Bijl W., Darolti I., Mank J.E., & Corral-Lopez A."
     journal: "Ecology and Evolution"
     doi: "10.1002/ece3.72582"
-    
+
   - year: "2025"
     title: "Deep learning reveals the role of copy number variation in the genetic architecture of a highly polymorphic sexual trait"
     authors: "van der Bijl W., Shu J., Goberdhan V., ..., Corral-Lopez A, Mank J.E."
@@ -137,58 +147,134 @@ publications:
     doi: "10.1126/sciadv.1601990"
 
 news:
-  # Add new items at the TOP of this list (most recent first)
-  # To add a news item, copy the block below and fill in your details:
-  # - date: "Month YYYY"
-  #   title: "Your news headline"
-  #   text: "A sentence or two of detail."
-  #   type: "grant"   # options: grant, paper, talk, award, position, other
+  # ------------------------------------------------------------
+  # HOW TO ADD NEWS (takes one minute):
+  # Copy a line below, paste it at the TOP of the list, edit it.
+  #   date:  "Mon YYYY"   (e.g. "Jan 2027")
+  #   text:  one sentence
+  #   type:  grant / paper / talk / award / position / other
+  #   link:  optional URL      link_label: optional text for the link
+  # Entries are grouped by year automatically. The newest year is open,
+  # older years fold away under their year heading.
+  # ------------------------------------------------------------
 
+  - date: "Dec 2026"
+    text: "Maddie Tindall joins the lab as a PhD student."
+    type: "position"
 
-  - date: "2025"
-    title: "Swedish Research Council Starting Grant awarded"
-    text: "Awarded 4,8 mSEK to investigate the molecular evolution of mating tactics in water striders."
+  - date: "Dec 2026"
+    text: "Minjad Asin joins the lab as an MSc student."
+    type: "position"
+
+  - date: "Nov 2026"
+    text: "Alex Johansson and Jinglian Chen join the lab as MSc students."
+    type: "position"
+
+  - date: "Oct 2026"
+    text: "The Swedish Research Council Starting Grant project on the molecular evolution of mating tactics in water striders begins."
     type: "grant"
-    
-  - date: "2025"
-    title: "Research training"
-    text: "Melvin Jose succesfully defended his research training work: Gene Regulation of Male Coloration in Artificially Selected Guppies at the Evolutionary Biology program"
+    link: "https://www.vr.se/english/swecris.html#/project/2025-05332_VR"
+    link_label: "Project"
+
+  - date: "Sep 2026"
+    text: "Alberto Corral starts as Equal Opportunities Officer at the Department of Ecology and Genetics."
+    type: "position"
+
+  - date: "Aug 2026"
+    text: "New preprint: Elevated isoform richness in males largely reflects transcriptional noise rather than proteomic complexity."
+    type: "paper"
+    link: "https://www.biorxiv.org/content/10.64898/2026.08.10.744030v1.full"
+    link_label: "Read the preprint"
+
+  - date: "Jun 2026"
+    text: "Melvin Jose defends his MSc thesis. Congratulations!"
     type: "other"
-    
+    link: "https://urn.kb.se/resolve?urn=urn%3Anbn%3Ase%3Auu%3Adiva-590531"
+    link_label: "Read the thesis"
+
+  - date: "Jun 2026"
+    text: "Awarded an AI4TekNat seed grant to build an AI-based pipeline for analysing social and mating behaviour in water striders."
+    type: "grant"
+
+  - date: "May 2026"
+    text: "Flash talk on the lab's research at RAICEX."
+    type: "talk"
+
   - date: "2025"
-    title: "New master student joins the lab"
-    text: "Melvin Jose starts a one year position during his master studies to complete a Research Training and a MsC thesis."
+    text: "Swedish Research Council Starting Grant awarded (4.8 mSEK) to investigate the molecular evolution of mating tactics in water striders."
+    type: "grant"
+
+  - date: "2025"
+    text: "Melvin Jose successfully completes his research training project on gene regulation of male coloration in artificially selected guppies."
+    type: "other"
+
+  - date: "2025"
+    text: "Melvin Jose joins the lab as a master student for a one-year research training and MSc thesis."
     type: "position"
 
   - date: "2025"
-    title: "Birgitta Sintring Foundation grant"
-    text: "Awarded an extension of the grant to investigate 'The molecular basis of predation-driven social behavior'."
+    text: "Birgitta Sintring Foundation extends its grant for 'The molecular basis of predation-driven social behavior'."
     type: "grant"
 
   - date: "2024"
-    title: "Invited talk at 3rd Joint Congress on Evolution (ESEB and SSE)"
-    text: "Alberto is a keynote speaker at the Genomics of Mate Choice Symposium, Montreal."
+    text: "Invited keynote at the 3rd Joint Congress on Evolution (ESEB and SSE), Genomics of Mate Choice Symposium, Montreal."
     type: "talk"
 
   - date: "2024"
-    title: "New paper in Nature Ecology & Evolution"
-    text: "Published findings on functional convergence of genomic and transcriptomic architecture underlying sociability in guppies."
+    text: "New paper in Nature Ecology & Evolution on the functional convergence of genomic and transcriptomic architecture underlying sociability in guppies."
     type: "paper"
 
 team:
-  # status: "current" shows in the Team section
-  # status: "alumni"  shows under the Alumni heading
-  # To add someone: copy a block, fill in details, set status: current
-  # To move to alumni: change status: current  →  status: alumni  (and add ended: "YYYY")
+  # ------------------------------------------------------------
+  # status: current  -> photo card in the Team section
+  # status: alumni   -> one-line entry under Alumni (no photo needed)
+  # To move someone to alumni: change status to alumni, add  ended: "YYYY"
+  # Optional for alumni:  next: "where they are now"   link: "thesis URL"
+  # photo: filename of a square-ish picture uploaded to the repo (e.g. "maddie-tindall.jpg")
+  # bio: optional one line; leave "" to show only name and role
+  # ------------------------------------------------------------
+
+  - name: "Maddie Tindall"
+    role: "PhD Student"
+    affiliation: "Uppsala University"
+    since: "2026"
+    status: current
+    photo: "maddie-tindall.jpg"
+    bio: "PhD project on the molecular mechanisms underlying behavior, within the Starting Grant project on water striders."
+
+  - name: "Jinglian Chen"
+    role: "MSc Student"
+    affiliation: "Uppsala University"
+    since: "2026"
+    status: current
+    photo: "jinglian-chen.jpg"
+    bio: "Transcriptomic analysis of guppy brains: how female receptivity and male social experience shape gene expression."
+
+  - name: "Alex Johansson"
+    role: "MSc Student"
+    affiliation: "Uppsala University"
+    since: "2026"
+    status: current
+    photo: "alex-johansson.jpg"
+    bio: ""
+
+  - name: "Minjad Asin"
+    role: "MSc Student"
+    affiliation: "Uppsala University"
+    since: "2026"
+    status: current
+    photo: "minjad-asin.jpg"
+    bio: ""
 
   - name: "Melvin Jose"
     role: "Bioinformatics MSc Student"
     affiliation: "Uppsala University"
     since: "2025"
-    status: current
+    ended: "2026"
+    status: alumni
     photo: ""
-    emoji: "🤖"
-    bio: "Working on transcriptomic analyses of guppy mate preference for orange coloration."
+    bio: "Transcriptomic analyses of guppy mate preference for orange coloration."
+    link: "https://urn.kb.se/resolve?urn=urn%3Anbn%3Ase%3Auu%3Adiva-590531"
 
   - name: "Bruno Camargo dos Santos"
     role: "Visiting PhD Student"
@@ -197,7 +283,6 @@ team:
     ended: "2025"
     status: alumni
     photo: ""
-    emoji: "🧬"
     bio: "Main supervisor: Prof. Barbara Taborsky. International research visit at Uppsala University."
 
   - name: "Ida Wettergren"
@@ -207,7 +292,6 @@ team:
     ended: "2024"
     status: alumni
     photo: ""
-    emoji: "🤖"
     bio: "MSc project on deep learning approaches for automated behavioural quantification of guppy sexual behaviors."
 
   - name: "Anulika Onyinye Inyang"
@@ -217,8 +301,30 @@ team:
     ended: "2025"
     status: alumni
     photo: ""
-    emoji: "🧬"
     bio: "MSc project on association between coloration and immunogenetics in the guppy."
-  #   ended: "2025"
-  #   status: alumni
-  #   bio: "Now at [next position]."
+
+join:
+  intro: >
+    We are always looking for curious, motivated people to join us. Our lab offers a
+    collaborative and supportive environment at the intersection of behavioural ecology,
+    neuroscience, and genomics. We welcome applications at all levels.
+  cards:
+    - icon: "🎓"
+      title: "Bachelor & Master Students"
+      text: >
+        We offer research projects of different length in animal behaviour, evolutionary biology and genomics.
+        Projects can be tailored to your interests within our research themes.
+        Contact us with your CV and a short description of your interests.
+    - icon: "🔬"
+      title: "PhD Students"
+      text: >
+        PhD positions are advertised on the Uppsala University jobs portal when funding
+        is available.
+    - icon: "🧪"
+      title: "Postdocs"
+      text: >
+        We welcome applications from postdoctoral researchers interested in pursuing
+        independent or collaborative projects. We are happy to support applications
+        for Swedish and International fellowships and stipend programs. We can offer
+        valuable support to understand the funding landscape and opportunities available,
+        but we strongly encourage you to get in touch early to discuss project ideas.
