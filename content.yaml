@@ -230,7 +230,7 @@ team:
   # status: alumni   -> one-line entry under Alumni (no photo needed)
   # To move someone to alumni: change status to alumni, add  ended: "YYYY"
   # Optional for alumni:  next: "where they are now"   link: "thesis URL"
-  # photo: filename of a square-ish picture uploaded to the repo (e.g. "maddie-tindall.jpg")
+  # photo: filename of a square-ish picture uploaded to the repo (e.g. "maddie-tindall.jpeg")
   # bio: optional one line; leave "" to show only name and role
   # ------------------------------------------------------------
 
@@ -239,7 +239,7 @@ team:
     affiliation: "Uppsala University"
     since: "2026"
     status: current
-    photo: "maddie-tindall.jpg"
+    photo: "maddie-tindall.jpeg"
     bio: "PhD project on the molecular mechanisms underlying behavior, within the Starting Grant project on water striders."
 
   - name: "Jinglian Chen"
@@ -247,7 +247,7 @@ team:
     affiliation: "Uppsala University"
     since: "2026"
     status: current
-    photo: "jinglian-chen.jpg"
+    photo: "jinglian-chen.png"
     bio: "Transcriptomic analysis of guppy brains: how female receptivity and male social experience shape gene expression."
 
   - name: "Alex Johansson"
@@ -255,8 +255,8 @@ team:
     affiliation: "Uppsala University"
     since: "2026"
     status: current
-    photo: "alex-johansson.jpg"
-    bio: ""
+    photo: "alex-johansson.png"
+    bio: "Benchmarking bioinformatic pipelines for analyzing brain gene expression and alternative splicing in guppies selected under different predation regimes."
 
   - name: "Minjad Asin"
     role: "MSc Student"
@@ -264,7 +264,7 @@ team:
     since: "2026"
     status: current
     photo: "minjad-asin.jpg"
-    bio: ""
+    bio: "Linking guppy social behavior under a predator cue to brain gene expression and genome variation, to test whether selection for predation survival has changed the molecular basis of schooling."
 
   - name: "Melvin Jose"
     role: "Bioinformatics MSc Student"
